@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Coffee Shop Menu</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<div style="margin-bottom: 12px;">
+    <a href="/order.html" class="button">Commander</a>
+    <a href="/index.html" class="button" sec:authorize="hasRole('ADMIN')">Utilisateurs</a>
+</div>
+    <body>
+    <div>
+        <h1>Welcome to the Coffee Shop!</h1>
+        <h2>Our Menu</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.price}"></td>
+                <td>
+                   <img th:src="${product.image}" alt="img" style="width: 50px; height: 50px; object-fit: cover;"/> 
+                </td>
+                <td>
+                    <a th:href="@{/products/showFormForUpdate/{id}(id=${product.id})}" class="button">Update</a>
+                    <a th:href="@{/products/deleteProduct/{id}(id=${product.id})}" class="button">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/products/add}" class="button">Add Menu Item</a>
+	<form th:action="@{/logout}" method="post" style="display: inline; margin-left: 10px;">
+	<button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">
+        Se déconnecter
+    </button>
+    </form>
+    </div>
+    </body>
+</html>

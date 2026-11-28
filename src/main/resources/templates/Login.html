@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <!-- Utilisation de la syntaxe Thymeleaf pour le CSS -->
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+</head>
+<body>
+
+    <form th:action="@{/login}" method="post">
+        <h2>Login</h2>
+
+        <!-- Affichage du message d'erreur -->
+        <div th:if="${param.error}" class="error-message">
+            Nom d'utilisateur ou mot de passe incorrect.
+        </div>
+
+        <!-- Affichage du message de déconnexion -->
+        <div th:if="${param.logout}" class="success-message">
+            Vous avez été déconnecté avec succès.
+        </div>
+
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required />
+        </div>
+        
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+
+        <div>
+            <button type="submit">Login</button>
+        </div>
+        <p style="margin-top: 12px;">
+            Pas encore de compte ? <a th:href="@{/register}">S'inscrire</a>
+        </p>
+
+    </form>
+
+</body>
+</html>

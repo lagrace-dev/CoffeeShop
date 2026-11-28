@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop - Panier et Commandes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Panier & Commandes</h1>
+
+        <!-- Section Panier (Session HttpSession) -->
+        <div class="form-card" id="cart-section">
+            <h3>🛒 Panier</h3>
+
+            <div class="input-group">
+                <input type="number" id="cart-product-id" placeholder="ID produit (ex: 1)" min="1">
+                <input type="number" id="cart-quantity" placeholder="Quantité" min="1" >
+                <button type="button" id="add-to-cart-btn" class="btn-primary">Ajouter au panier</button>
+                <button type="button" id="refresh-cart-btn" class="btn-secondary">Actualiser</button>
+            </div>
+
+            <p id="cart-empty-msg">Votre panier est vide.</p>
+            <ul id="cart-items-list"></ul>
+
+            <div id="cart-footer" style="display: none; margin-top: 12px;">
+                <p><strong>Total panier :</strong> <span id="cart-total">0.0</span></p>
+                <div class="input-group">
+                    <input type="number" id="checkout-user-id" placeholder="ID utilisateur (ex: 1)" min="1" value="1">
+                    <button type="button" id="checkout-btn" class="btn-primary">Valider la commande</button>
+                </div>
+            </div>
+
+            <div id="cart-feedback" style="margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/JS/order.js"></script>
+</body>
+<div style="margin-bottom: 12px;">
+    <a href="/products/list" class="button">Menu</a>
+</div>
+</html>
