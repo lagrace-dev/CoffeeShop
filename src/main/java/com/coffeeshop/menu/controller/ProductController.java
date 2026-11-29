@@ -46,13 +46,13 @@ public class ProductController {
 	 }
 @RequestMapping("/list")
 public String listProducts(Model productListModel) {
-
     List<Product> products = productService.getAllProducts();
-    System.out.println(products.get(0).getName());
     System.out.println("Nombre de produits = " + products.size());
+    if (!products.isEmpty()) {
+        System.out.println("Premier produit = " + products.get(0).getName());
+    }
 
     productListModel.addAttribute("products", products);
-
     return "menu";
 }
 
